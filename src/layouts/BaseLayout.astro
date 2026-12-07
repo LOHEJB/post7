@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'A personal photography collection.' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname.replace(base, '/') || '/';
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Gallery', href: '/gallery/' },
+  { label: 'Journal', href: '/journal/' },
+  { label: 'About', href: '/about/' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} · my-photography</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href={base}>my-photography<span> / visual notes</span></a>
+      <nav aria-label="Main navigation">
+        {navItems.map((item) => (
+          <a href={`${base.replace(/\/$/, '')}${item.href}`} aria-current={currentPath === item.href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <span>© {new Date().getFullYear()} my-photography</span>
+      <span>A personal archive of places, light, and everyday moments.</span>
+    </footer>
+  </body>
+</html>
